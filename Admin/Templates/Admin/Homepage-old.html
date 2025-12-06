@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p>Hello,Welcome to Homepage</p>
+    <table>
+        <tr>
+            <td>
+                <a href="{% url 'Admin:Distributorverification' %}">Distributor Verification</a><br>
+                <a href="{% url 'Admin:Deliveryboyverification' %}">Deliveryboy Verification</a><br>
+                <a href="{% url 'Admin:Viewcomplaint' %}">View Complaints</a><br>
+                <a href="{% url 'Admin:ViewFeedback' %}">View Feedbacks</a><br>
+                <a href="{% url 'Admin:Logout' %}">Log Out</a>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

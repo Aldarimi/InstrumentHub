@@ -1,0 +1,148 @@
+{% extends 'User/Header.html' %}
+{% load static %}
+{% load mathfilters %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+         body {
+            background: #f9f9f9;
+            color: #333;
+            font-family: 'Poppins', sans-serif;
+        }
+        .cart-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 95%;
+            margin: 50px auto;
+            box-shadow: 4px 6px 15px rgba(0, 0, 0, 0.1);
+        }
+        .table thead {
+            background: linear-gradient(45deg, #dfe6e9, #b2bec3);
+            color: #2d3436;
+        }
+        .table th, .table td {
+            vertical-align: middle;
+            text-align: center;
+            padding: 12px;
+        }
+        .table tbody tr:nth-child(odd) {
+            background: #f1f2f6;
+        }
+        .btn-action {
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-weight: 150;
+            text-decoration: none;
+            color: #fff;
+            transition: 0.3s ease-in-out;
+            display: inline-block;
+        }
+        .complaint-btn {
+            background: #6c757d;
+        }
+        .rating-btn {
+            background: #6c757d;
+        }
+        .btn-action:hover {
+            filter: brightness(90%);
+        }
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-weight: normal;
+            color: white;
+            display: inline-block;
+        }
+        .pending { background: #ffbe76; }
+        .completed { background: #00b894; }
+        .packed { background: #1e90ff; }
+        .ready { background: #6c5ce7; }
+        .collected { background: #a29bfe; }
+        .delivered { background: #6c757d; }
+    </style>
+</head>
+
+<body>
+    <div class="cart-card">
+        <h2 class="text-center mb-4 text-dark">📦 Booking Cart</h2>
+        <form action="" method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="table-responsive">
+                <table class="table table-bordered mb-0">
+                    <thead>
+                        <tr>
+                            <th>Sl.No</th>
+                            <th>Distributor</th>
+                            <th>Email</th>
+                            <th>City</th>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Delivery Charge</th>
+                            <th>Photo</th>
+                            <th>Quantity</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i in cart %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ i.product_idfk.distributor_idfk.distributor_name }}</td>
+                            <td>{{ i.product_idfk.distributor_idfk.distributor_email }}</td>
+                            <td>{{ i.product_idfk.distributor_idfk.place_idfk.city_id.city_name }}</td>
+                            <td>{{ i.product_idfk.product_name }}</td>
+                            <td>${{ i.product_idfk.product_price }}</td>
+                            <td>
+                                {% if i.booking_idfk.user_idfk.place_idfk == i.product_idfk.distributor_idfk.place_idfk %}
+                                    ${{50 }}
+                                {% elif i.booking_idfk.user_idfk.place_idfk.city_id.city_name == i.product_idfk.distributor_idfk.place_idfk.city_id.city_name %}
+                                    ${{75 }}
+                                {% elif i.booking_idfk.user_idfk.place_idfk.city_id.district_id.district_name == i.product_idfk.distributor_idfk.place_idfk.city_id.district_id.district_name %}
+                                    ${{100 }}
+                                {% else %}
+                                    ${{150 }}
+                                {% endif %}
+                            </td>
+                            <td><img src="{{ i.product_idfk.product_photo.url }}" width="80" height="80" class="rounded"></td>
+                            <td>{{ i.cart_qty }}</td>
+                            <td>
+                                {% if i.cart_status == 1 %}
+                                    <span class="status-badge pending">Payment Pending</span>
+                                {% elif i.cart_status == 2 %}
+                                    <span class="status-badge completed">Payment Completed</span>
+                                {% elif i.cart_status == 3 %}
+                                    <span class="status-badge packed">Product Packed</span>
+                                {% elif i.cart_status == 4 %}
+                                    <span class="status-badge ready">Ready for Delivery</span>
+                                {% elif i.cart_status == 5 %}
+                                    <span class="status-badge collected">Collected</span>
+                                {% elif i.cart_status == 6 %}
+                                    <span class="status-badge delivered">
+                                        Delivered || 
+                                        <a href="{% url 'User:Complaint' i.product_idfk.distributor_idfk.id %}" class="btn-action complaint-btn">Post Complaint</a> || 
+                                        <a href="{% url 'User:Rating' i.product_idfk.id %}" class="btn-action rating-btn">Rate Product</a>
+                                    </span>
+                                {% else %}
+                                    <span class="status-badge completed">Order Completed</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
+
+
+{% endblock content %}

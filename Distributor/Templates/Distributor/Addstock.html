@@ -1,0 +1,92 @@
+{% extends 'Distributor/Header.html' %}
+{% load static %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .card {
+            border-radius: 12px;
+            background: #ffffff;
+            transition: 0.3s;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .card:hover {
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+        }
+        .form-control {
+            border-radius: 8px;
+        }
+        .btn-dark {
+            background: #343a40;
+            border: none;
+            border-radius: 8px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        table, th, td {
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+        th, td {
+            padding: 10px;
+        }
+        th {
+            background: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-4">
+        <div class="card p-4">
+            <h4 class="text-center text-dark">Manage Stock</h4>
+            <form action="" method="POST">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="txtstockquantity" class="form-label text-secondary">Stock Quantity</label>
+                    <input type="text" class="form-control" name="txtstockquantity" id="txtstockquantity">
+                </div>
+                <div class="text-center">
+                    <input type="submit" class="btn btn-dark" name="btnsubmit" value="Submit">
+                </div>
+            </form>
+    
+            <table class="table table-striped mt-4">
+                <thead class="table-light">
+                    <tr>
+                        <th>Sl.No</th>
+                        <th>Stock Quantity</th>
+                        <th>Stock Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in stock %}
+                    <tr>
+                        <td>{{forloop.counter}}</td>
+                        <td>{{i.stock_quantity}}</td>
+                        <td>{{i.stock_date}}</td>
+                    </tr>
+                    {% endfor %}
+                    <tr>
+                        <td colspan="3">Total Stock: {{total_stock}}</td>
+                    </tr>
+                    <tr>
+                        <td colspan="3">Remaining: {{remaining}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+</body>
+</html>
+
+{% endblock content %}

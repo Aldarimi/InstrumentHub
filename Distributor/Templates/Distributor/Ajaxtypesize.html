@@ -1,0 +1,6 @@
+<select name="sel_typesize" id="sel_typrsize">
+    <option value="">----Select----</option>
+    {% for i in typesize %}
+    <option value="{{i.id}}">{{i.typesize_name}}</option>
+    {% endfor %}
+</select>

@@ -1,0 +1,162 @@
+{% extends 'Deliveryboy/Header.html' %}
+{% load static %}
+{% block content %}
+
+{% load mathfilters %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* Global Styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f4f4f9;
+            margin: 0;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        /* Table Styling */
+        .order-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .order-table th,
+        .order-table td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        /* Subtle Grey Header */
+        .order-table th {
+            background: #6c757d; /* Subtle grey */
+            color: white;
+            font-weight: 600;
+        }
+
+        .order-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+
+        .order-table tr:hover {
+            background: #f1f1f1;
+        }
+
+        .order-table img {
+            width: 100px;
+            height: 100px;
+            border-radius: 6px;
+            object-fit: cover;
+        }
+
+        /* Styled Button */
+        .btn-delivered {
+            display: inline-block;
+            background: #343a40; /* Dark subtle grey */
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: 0.3s ease-in-out;
+        }
+
+        .btn-delivered:hover {
+            background: #495057;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .order-table th, .order-table td {
+                padding: 8px;
+                font-size: 14px;
+            }
+
+            .order-table img {
+                width: 80px;
+                height: 80px;
+            }
+
+            .btn-delivered {
+                padding: 6px 10px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>My Orders</h2>
+        <form action="" method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <table class="order-table">
+                <tr>
+                    <th>Sl.No</th>
+                    <th>Distributor</th>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Photo</th>
+                    <th>Quantity</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>User</th>
+                    <th>Contact</th>
+                    <th>City</th>
+                    <th>Action</th>
+                </tr>
+                {% for i in myorder %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ i.product_idfk.distributor_idfk.distributor_name }}</td>
+                    <td>{{ i.product_idfk.product_name }}</td>
+                    <td>₹{{ i.product_idfk.product_price }}</td>
+                    <td><img src="{{ i.product_idfk.product_photo.url }}" alt="Product"></td>
+                    <td>{{ i.cart_qty }}</td>
+                    <td>
+                        {% if i.booking_idfk.user_idfk.place_idfk == i.product_idfk.distributor_idfk.place_idfk %}
+                        ₹{{ i.cart_qty|mul:i.product_idfk.product_price|add:50 }}
+                        {% elif i.booking_idfk.user_idfk.place_idfk.city_id.city_name == i.product_idfk.distributor_idfk.place_idfk.city_id.city_name %}
+                        ₹{{ i.cart_qty|mul:i.product_idfk.product_price|add:75 }}
+                        {% elif i.booking_idfk.user_idfk.place_idfk.city_id.district_id.district_name == i.product_idfk.distributor_idfk.place_idfk.city_id.district_id.district_name %}
+                        ₹{{ i.cart_qty|mul:i.product_idfk.product_price|add:100 }}
+                        {% else %}
+                        ₹{{ i.cart_qty|mul:i.product_idfk.product_price|add:150 }}
+                        {% endif %}
+                    </td>
+                    <td>{{ i.booking_idfk.booking_status }}</td>
+                    <td>{{ i.booking_idfk.user_idfk.user_name }}</td>
+                    <td>{{ i.booking_idfk.user_idfk.user_contact }}</td>
+                    <td>{{ i.booking_idfk.user_idfk.place_idfk.city_id.city_name }}</td>
+                    <td>
+                        {% if i.cart_status == 5 %}
+                        <a href="{% url 'Deliveryboy:Deliveryorder' i.id %}" class="btn-delivered">Deliver the Product</a>
+                        {% else %}
+                        <span style="color: green; font-weight: bold;">Order Delivered</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        </form>
+    </div>
+</body>
+</html>
+{% if msg %}
+<script>
+    alert("{{msg}}")
+    window.location="{% url 'Deliveryboy:DeliveryboyHomepage' %}"
+</script>
+{% endif %}
+
+{% endblock content %}

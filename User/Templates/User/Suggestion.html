@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Suggestions</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .suggestions-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .product-item {
+            border-bottom: 1px solid #ddd;
+            padding: 15px 0;
+            display: flex;
+            align-items: center;
+        }
+        .product-item:last-child {
+            border-bottom: none;
+        }
+        .product-name {
+            flex: 1;
+            font-size: 18px;
+            color: #2c3e50;
+        }
+        .add-to-cart {
+            padding: 8px 15px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .add-to-cart:hover {
+            background-color: #2980b9;
+        }
+        .no-suggestions {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Your Product Suggestions</h1>
+    <div class="suggestions-container">
+        <!-- Dynamic content will be inserted here -->
+        {% if suggestions %}
+            {% for product in suggestions %}
+                <div class="product-item">
+                    <div class="product-name">{{ product.product_name }}</div>
+                    <button class="add-to-cart" onclick="addToCart({{ product.id }})">Add to Cart</button>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="no-suggestions">No suggestions available at this time.</p>
+        {% endif %}
+    </div>
+
+    <script>
+        // Placeholder function for adding to cart
+        function addToCart(productId) {
+            alert(`Product ${productId} added to cart!`);
+            // Replace with actual cart logic (e.g., AJAX call to backend)
+        }
+    </script>
+</body>
+</html>

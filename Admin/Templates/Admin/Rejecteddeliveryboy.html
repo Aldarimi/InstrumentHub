@@ -1,0 +1,53 @@
+{% extends 'Admin/Header.html' %}
+{% load static %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="card">
+        <div class="container">
+            <form method="POST">
+                <h3>Rejected Delivery Partners</h3>
+                <div class="table-responsive">
+                    <table class="table mb-0 text-dark">
+                        <tr>
+                            <td>Sl.No</td>
+                            <td>Name</td>
+                            <td>Email</td>
+                            <td>Proof</td>
+                            <td>Photo</td>
+                            <td>District</td>
+                            <td>City</td>
+                            <td>Action</td>
+                        </tr>
+                        {% for i in reject %}
+                        <tr>
+                            <td>{{forloop.counter}}</td>
+                            <td>{{i.deliveryboy_name}}</td>
+                            <td>{{i.deliveryboy_email}}</td>
+                            <td><img src="{{i.deliveryboy_proof.url}}" width="100px" height="100px" /></td>
+                            <td><img src="{{i.deliveryboy_photo.url}}" width="100px" heigth="100px" /></td>
+                            <td>{{i.city_idfk.district_id.district_name}}</td>
+                            <td>{{i.city_idfk.city_name}}</td>
+                            <td>
+                                <a href="{% url 'Admin:DeliveryboyAccept' i.id %}">Accept</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </table>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>
+{% endblock content %}

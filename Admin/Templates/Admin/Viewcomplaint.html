@@ -1,0 +1,89 @@
+{% extends 'Admin/Header.html' %}
+{% load static %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="card">
+        <div class="container">
+            <form action="" method="POST">
+                {% csrf_token %}
+                <h3 align="center">View Complaints</h3>
+                <div class="table-responsive">
+                    <table class="table mb-0 text-dark">
+                        <thead class="table-light">
+                            <tr>
+                                <td>Sl.No</td>
+                                <td>Title</td>
+                                <td>Content</td>
+                                <td>User Name</td>
+                                <td>Email</td>
+                                <td>Date</td>
+                                <td>Action</td>
+                            </tr>
+                        </thead>
+                        {% for i in complaint %}
+                        <tr>
+                            <td>{{forloop.counter}}</td>
+                            <td>{{i.complaint_title}}</td>
+                            <td>{{i.complaint_content}}</td>
+                            <td>{{i.user_idfk.user_name}}</td>
+                            <td>{{i.user_idfk.user_email}}</td>
+                            <td>{{i.complaint_date}}</td>
+                            <td>
+                                <a href="{% url 'Admin:Reply' i.id %}">Reply</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </table>
+                </div>
+            </form>
+        </div>
+        <br>
+        <br>
+        <br>
+        <div class="card">
+            <div class="container">
+                <h3 align="center">Replied Complaints</h3>
+                <div class="table-responsive">
+                    <table class="table mb-0 text-dark">
+                        <thead class="table-light">
+                            <tr>
+                                <td>Sl.No</td>
+                                <td>Title</td>
+                                <td>Content</td>
+                                <td>User Name</td>
+                                <td>Email</td>
+                                <td>Date</td>
+                                <td>Reply</td>
+                            </tr>
+                        </thead>
+                        {% for i in complaint %}
+                        <tr>
+                            <td>{{forloop.counter}}</td>
+                            <td>{{i.complaint_title}}</td>
+                            <td>{{i.complaint_content}}</td>
+                            <td>{{i.user_idfk.user_name}}</td>
+                            <td>{{i.user_idfk.user_email}}</td>
+                            <td>{{i.complaint_date}}</td>
+                            <td>{{i.complaint_reply}}</td>
+                        </tr>
+                        {% endfor %}
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
+
+{% endblock content %}

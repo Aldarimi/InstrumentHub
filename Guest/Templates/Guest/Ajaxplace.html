@@ -1,0 +1,6 @@
+<select name="sel_place" id="sel_place">
+    <option value="">----Select----</option>
+    {% for i in place_id %}
+    <option value="{{i.id}}">{{i.place_name}}</option>
+    {% endfor %}
+</select>

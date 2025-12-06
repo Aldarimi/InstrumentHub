@@ -1,0 +1,70 @@
+{% extends 'Admin/Header.html' %}
+{% load static %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="card">
+        <div class="container">
+            <form action="" method="POST">
+                {% csrf_token %}
+                <table border="1" class="table text-dark">
+                    <tr>
+                        <td>Name:</td>
+                        <td><input type="text" name="txtno1" id="" value="{{regedit.reg_name}}"></td>
+                    </tr>
+                    <tr>
+                        <td>Email:</td>
+                        <td><input type="text" name="txtno2" id="" value="{{regedit.reg_email}}"></td>
+                    </tr>
+                    <tr>
+                        <td>Password</td>
+                        <td><input type="text" name="txtno3" id="" value="{{regedit.reg_password}}"></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" align="center"><input type="submit" name="btnadd" value="Add"></td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+    </div>
+    <div class="card">
+        <div class="container">
+            <table border="1" class="table table-hover text-dark">
+                <tr>
+                    <td>Sl.No</td>
+                    <td>Name</td>
+                    <td>Email</td>
+                    <td>Password</td>
+                    <td>Action</td>
+                </tr>
+                {% for i in reg %}
+                <tr>
+                    <td>{{forloop.counter}}</td>
+                    <td>{{i.reg_name}}</td>
+                    <td>{{i.reg_email}}</td>
+                    <td>{{i.reg_password}}</td>
+                    <td>
+                        <a href="{% url 'Admin:delregistration' i.id %}" class="btn btn-outline-dark"><i
+                                class="fa fa-trash-o" aria-hidden="true"></i></a>
+                        <a href="{% url 'Admin:editregistration' i.id %}" class="btn btn-outline-dark"><i
+                                class="fa fa-pencil" aria-hidden="true"></i></a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+</body>
+
+</html>
+
+{% endblock content %}

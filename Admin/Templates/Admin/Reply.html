@@ -1,0 +1,38 @@
+{% extends 'Admin/Header.html' %}
+{% load static %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="card">
+        <div class="container">
+            <form action="" method="POST">
+                {% csrf_token %}
+                <div class="table-responsive">
+                    <table class="table mb-0 text-dark">
+                        <tr>
+                            <td>Reply:</td>
+                            <td><input type="text" class="form-control" name="txtreply" id=""></td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" align="center"><input type="submit" name="btnsubmit" class="btn btn-dark"
+                                    value="Submit"></td>
+                        </tr>
+                    </table>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>
+
+{% endblock content %}

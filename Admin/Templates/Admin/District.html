@@ -1,0 +1,72 @@
+{% extends 'Admin/Header.html' %}
+{% load static %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="card">
+        <div class="container">
+            <form action="" method="POST">
+                {% csrf_token %}
+                <table border="1" class="table text-dark">
+
+                    <tr>
+                        <td>District</td>
+                        <td><input type="text" class="form-control" name="txtno1" value="{{dist.district_name}}" required pattern="^[A-Z]+[a-zA-Z ]*$"
+                            title="Only alphabets & spaces allowed. First letter must be uppercase."></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" align="center"><input type="submit" class="btn btn-dark" name="btnadd"
+                                value="Add"></td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+    </div>
+    <div class="card">
+        <div class="container">
+            <div class="table-responsive">
+                <table class="table mb-0 text-dark">
+                    <thead class="table-light">
+                        <tr>
+                            <td>SlNo</td>
+                            <td>District Name</td>
+                            <td>Action</td>
+                        </tr>
+                    </thead>
+                    {% for i in district %}
+                    <tr>
+                        <td>{{forloop.counter}}</td>
+                        <td>{{i.district_name}}</td>
+                        <td>
+                            <a href="{% url 'Admin:deldistrict' i.id %}" class="btn btn-outline-dark"><i
+                                    class="fa fa-trash-o" aria-hidden="true"></i></a>
+
+                            <a href="{% url 'Admin:editdistrict' i.id %}" class="btn btn-outline-dark"><i
+                                    class="fa fa-pencil" aria-hidden="true"></i></a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
+{% if msg %}
+<script>
+    alert('{{msg}}')
+    window.location="{% url 'Admin:District' %}"
+</script>
+{% endif %}
+
+{% endblock content %}

@@ -1,0 +1,225 @@
+{% extends 'User/Header.html' %}
+{% load static %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings & Tracking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+        }
+        .bookings-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+        .booking-card {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .booking-header {
+            padding: 15px 20px;
+            background: #f1f3f5;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .booking-header:hover {
+            background: #e9ecef;
+        }
+        .tracking-progress {
+            padding: 20px;
+            border-top: 1px solid #eee;
+        }
+        .progress-bar {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin: 20px 0;
+        }
+        .progress-bar::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: #e0e0e0;
+            z-index: 1;
+        }
+        .progress-step {
+            text-align: center;
+            flex: 1;
+            position: relative;
+            z-index: 2;
+        }
+        .progress-step .circle {
+            width: 30px;
+            height: 30px;
+            line-height: 30px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            color: #fff;
+            display: inline-block;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        .progress-step.completed .circle {
+            background: #007bff;
+        }
+        .progress-step.active .circle {
+            background: #28a745;
+            border: 2px solid #fff;
+            box-shadow: 0 0 5px rgba(40, 167, 69, 0.5);
+        }
+        .progress-step.completed::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 4px;
+            background: #007bff;
+            z-index: 1;
+        }
+        /* Styles for canceled orders */
+        .progress-step.canceled .circle {
+            background: #6c757d; /* Gray for canceled */
+            cursor: not-allowed;
+        }
+        .progress-bar.canceled::before {
+            background: #d3d3d3; /* Light gray line for canceled */
+        }
+        .item-details img {
+            max-width: 80px;
+            border-radius: 5px;
+        }
+        .status-text {
+            font-size: 0.85rem;
+            color: #6c757d;
+        }
+        p {
+            margin-top: 0px;
+            margin-bottom: 2rem;
+        }
+        .canceled-text {
+            color: #dc3545; /* Red for canceled status */
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <form action="" method="POST">
+        <div class="bookings-container">
+            <h2 class="mb-4 text-center">My Bookings</h2>
+            {% for i in track %}
+            <div class="booking-card">
+                <div class="booking-header" data-bs-toggle="collapse" data-bs-target="#booking{{forloop.counter}}">
+                    <div>
+                        <h5 class="mb-1">Order {{forloop.counter}}</h5>
+                        <p class="mb-0 text-muted">Placed on: {{i.booking_date}} | Total: ${{i.booking_amount}}</p>
+                    </div>
+                </div>
+                <div id="booking{{forloop.counter}}" class="collapse">
+                    <div class="tracking-progress">
+                        <div class="row">
+                            <div class="col-md-12">
+                                {% for product in i.tbl_cart_set.all %}
+                                <div class="row mb-4">
+                                    <div class="col-md-4 item-details">
+                                        <h6>Item {{forloop.counter}}</h6>
+                                        <div class="d-flex align-items-center mb-2">
+                                            <img src="{{product.product_idfk.product_photo.url}}" width="500px" height="150px" alt="Product">
+                                            <div class="ms-3">
+                                                <p class="mb-0">{{product.product_idfk.product_name}}</p>
+                                                <small>Qty: {{product.cart_qty}} | ${{product.product_idfk.product_price}}</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <h6>Tracking Status for {{product.product_idfk.product_name}}</h6>
+                                        {% if product.cart_status == 7 %}
+                                            <p class="canceled-text">Order Canceled</p> 
+                                        {% endif %}
+                                        <div class="progress-bar {% if product.cart_status == 7 %}canceled{% endif %}">
+                                            <!-- Order Placed -->
+                                            <div class="progress-step {% if product.cart_status == 7 %}canceled{% elif product.cart_status >= 2 %}completed{% elif product.cart_status == 2 %}active{% endif %}">
+                                                <span class="circle"><i class="fas fa-check"></i></span>
+                                                <p>Order Placed 
+                                                    {% if product.cart_status == 2 %}
+                                                        || <a href="{% url 'User:Cancel' product.id %}">Cancel Order</a>
+                                                    {% endif %}
+                                                </p>
+                                                <p class="status-text">Mar 20, 2025</p>
+                                            </div>
+                                            <!-- Packed -->
+                                            <div class="progress-step {% if product.cart_status == 7 %}canceled{% elif product.cart_status >= 3 %}completed{% elif product.cart_status == 2 %}active{% endif %}">
+                                                <span class="circle"><i class="fas fa-box"></i></span>
+                                                <p>Packed</p>
+                                                <p class="status-text">Mar 21, 2025</p>
+                                            </div>
+                                            <!-- Shipped -->
+                                            <div class="progress-step {% if product.cart_status == 7 %}canceled{% elif product.cart_status >= 4 %}completed{% elif product.cart_status == 3 %}active{% endif %}">
+                                                <span class="circle"><i class="fas fa-truck"></i></span>
+                                                <p>Shipped</p>
+                                                <p class="status-text">Mar 23, 2025</p>
+                                            </div>
+                                            <!-- Collected -->
+                                            <div class="progress-step {% if product.cart_status == 7 %}canceled{% elif product.cart_status >= 5 %}completed{% elif product.cart_status == 4 %}active{% endif %}">
+                                                <span class="circle"><i class="fas fa-home"></i></span>
+                                                <p>Collected</p>
+                                                <p class="status-text">Est. Mar 27, 2025</p>
+                                            </div>
+                                            <!-- Delivered -->
+                                            <div class="progress-step {% if product.cart_status == 7 %}canceled{% elif product.cart_status >= 6 %}completed{% elif product.cart_status == 5 %}active{% endif %}">
+                                                <span class="circle"><i class="fas fa-home"></i></span>
+                                                <p>Delivered</p>
+                                                <p class="status-text">Est. Mar 27, 2025</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p class="text-center">
+                                        --------------------------------------------------------------------
+                                    </p>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+        <script>
+            document.querySelectorAll('.track-order').forEach(button => {
+                button.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const orderId = this.getAttribute('data-order');
+                    alert(`Tracking details for Order #${orderId}: Fetching real-time status...`);
+                });
+            });
+        </script>
+    </form>
+</body>
+</html>
+
+{% if msg %}
+<script>
+    alert('{{msg}}')
+    window.location="{% url 'User:Tracking' %}"
+</script>
+{% endif %}
+
+{% endblock content %}

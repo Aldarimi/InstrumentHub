@@ -1,0 +1,80 @@
+{% extends 'Admin/Header.html' %}
+{% load static %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="card">
+        <div class="container">
+            <form action="" method="POST">
+                {% csrf_token %}
+                <table border="1" class="table text-dark">
+                    <tr>
+                        <td>From </td>
+                        <td><input type="date" class="form-control" name="txt_from" id=""></td>
+                    </tr>
+                    <tr>
+                        <td>To</td>
+                        <td><input type="date" class="form-control" name="txt_to" id=""></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" align="center"><input type="submit" class="btn btn-dark" name="submit" value="Generte"></td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+    </div>
+    <div class="card">
+        <div class="container">
+            <div class="table-responsive">
+                <table class="table mb-0 text-dark">
+                    <thead class="table-light">
+                        <tr>
+                            <td>#</td>
+                            <td>Product</td>
+                            <td>Photo</td>
+                            <td>Price</td>
+                            <td>Quantity</td>
+                            <td>Distributor Details</td>
+                            <td>Customer Details</td>
+                        </tr>
+                    </thead>
+                    {% for i in report %}
+                    <tbody>
+                        <tr>
+                            <td>{{forloop.counter}}</td>
+                            <td>{{i.product_idfk.product_name}}</td>
+                            <td><img src="{{i.product_idfk.product_photo.url}}" width="150px" height="150px"></td>
+                            <td>{{i.product_idfk.product_price}}</td>
+                            <td>{{i.cart_qty}}</td>
+                            <td>
+                                {{i.product_idfk.distributor_idfk.distributor_name}}<br>
+                                {{i.product_idfk.distributor_idfk.distributor_email}}<br>
+                                {{i.product_idfk.distributor_idfk.place_idfk.city_id.city_name}}
+                            </td>
+                            <td>
+                                {{i.booking_idfk.user_idfk.user_name}}<br>
+                                {{i.booking_idfk.user_idfk.user_email}}<br>
+                                {{i.booking_idfk.user_idfk.user_contact}}<br>
+                                {{i.booking_idfk.user_idfk.user_address}}
+                            </td>
+                        </tr>
+                    </tbody>
+                    {% endfor %}
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
+
+{% endblock content %}

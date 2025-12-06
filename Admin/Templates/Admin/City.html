@@ -1,0 +1,76 @@
+{% extends 'Admin/Header.html' %}
+{% load static %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="card">
+        <div class="container">
+            <form action="" method="POST">
+                {% csrf_token %}
+                <table border="1" class="table text-dark">
+                    <tr>
+                        <td>District:</td>
+                        <td><select name="sel_district" class="custom-select">
+                                <option value="----Select----">----Select----</option>
+                                {% for i in district %}
+                                <option {% if editcity.district_id.id == i.id %} 
+                                Selected 
+                                {% endif %} 
+                                value="{{i.id}}">{{i.district_name}}</option>
+                                {% endfor %}
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>City:</td>
+                        <td><input type="text" class="form-control" name="txtcity" value="{{editcity.city_name}}"></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" align="center"><input type="submit" class="btn btn-dark" name="btnsubmit"
+                                value="Submit"></td>
+                    </tr>
+                </table>
+        </div>
+    </div>
+    </form>
+    <div class="card">
+        <div class="container">
+            <div class="table-responsive">
+                <table class="table mb-0 text-dark">
+                    <thead class="table-light">
+                        <tr>
+                            <td>Sl.No</td>
+                            <td>City</td>
+                            <td>District</td>
+                            <td>Action</td>
+                        </tr>
+                    </thead>
+                    {% for i in city %}
+                    <tr>
+                        <td>{{forloop.counter}}</td>
+                        <td>{{i.city_name}}</td>
+                        <td>{{i.district_id.district_name}}</td>
+                        <td>
+                            <a href="{% url 'Admin:delcity' i.id %}" class="btn btn-outline-dark"><i
+                                    class="fa fa-trash-o" aria-hidden="true"></i></a>
+                            <a href="{% url 'Admin:editcity' i.id %}" class="btn btn-outline-dark"><i
+                                    class="fa fa-pencil" aria-hidden="true"></i></a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+        </div>
+</body>
+
+</html>
+{% endblock content %}

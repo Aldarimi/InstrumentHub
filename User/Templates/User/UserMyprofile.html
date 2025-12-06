@@ -1,0 +1,111 @@
+{% extends 'User/Header.html' %}
+{% load static %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .profile-card {
+            background: #ffffff;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            max-width: 600px;
+            margin: 50px auto;
+        }
+        .profile-photo {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid #ddd;
+            display: block;
+            margin: 0 auto 15px;
+        }
+        .profile-table td {
+            padding: 10px 15px;
+            font-size: 16px;
+        }
+        .profile-table tr:nth-child(odd) {
+            background: #f8f9fa;
+        }
+        .profile-actions {
+            text-align: center;
+            margin-top: 15px;
+        }
+        .profile-actions a {
+            text-decoration: none;
+            color: #555;
+            font-weight: bold;
+            margin: 0 10px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            transition: 0.3s ease;
+        }
+        .profile-actions a:hover {
+            background: #ddd;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="profile-card">
+        <h3 class="text-center">My Profile</h3>
+        <div class="text-center">
+            <img src="{{ user.user_photo.url }}" alt="Profile Photo" class="profile-photo">
+        </div>
+        <div class="table-responsive">
+            <table class="table profile-table text-dark">
+                <tbody>
+                    <tr>
+                        <td><strong>Name:</strong></td>
+                        <td>{{ user.user_name }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Email:</strong></td>
+                        <td>{{ user.user_email }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Contact:</strong></td>
+                        <td>{{ user.user_contact }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Address:</strong></td>
+                        <td>{{ user.user_address }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>District:</strong></td>
+                        <td>{{ user.place_idfk.city_id.district_id.district_name }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>City:</strong></td>
+                        <td>{{ user.place_idfk.city_id.city_name }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Place:</strong></td>
+                        <td>{{ user.place_idfk.place_name }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="profile-actions">
+            <a href="{% url 'User:Changepassword' %}">Change Password</a>
+            <a href="{% url 'User:UserEditprofile' %}">Edit Profile</a>
+        </div>
+    </div>
+</body>
+
+</html>
+
+{% endblock content %}

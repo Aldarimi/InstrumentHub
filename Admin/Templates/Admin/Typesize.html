@@ -1,0 +1,105 @@
+{% extends 'Admin/Header.html' %}
+{% load static %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="card">
+        <div class="container">
+            <form action="" method="POST">
+                {% csrf_token %}
+                <table border="1" class="table text-dark">
+                    <tr>
+                        <td>Category:</td>
+                        <td>
+                            <select name="sel_category" class="custom-select" id="sel_category">
+                                <option value="----Select----">----Select----</option>
+                                {% for i in category %}
+                                <option 
+                                {% if edittypesize.subcategory_idfk.category_id_id == i.id %} 
+                                Selected 
+                                {% endif %}
+                                value="{{i.id}}">{{i.category_name}}</option>
+                                {% endfor %}
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Sub-Category:</td>
+                        <td>
+                            <select name="sel_subcategory" class="custom-select" id="sel_subcategory">
+                                <option value="----Select----">----Select----</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Model:</td>
+                        <td><input type="text" name="txttype" class="form-control"
+                                value="{{edittypesize.typesize_name}}"></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" align="center"><input type="submit" class="btn btn-dark" name="btnsubmit"
+                                value="Submit"></td>
+                    </tr>
+                </table>
+        </div>
+    </div>
+    </form>
+    <div class="card">
+        <div class="container">
+            <div class="table-responsive">
+                <table class="table mb-0 text-dark">
+                    <thead class="table-light">
+                        <tr>
+                            <td>Sl.No</td>
+                            <td>Category</td>
+                            <td>Sub-Category</td>
+                            <td>Model</td>
+                            <td>Action</td>
+                        </tr>
+                    </thead>
+                    {% for i in typesize %}
+                    <tr>
+                        <td>{{forloop.counter}}</td>
+                        <td>{{i.subcategory_idfk.category_id.category_name}}</td>
+                        <td>{{i.subcategory_idfk.subcategory_name}}</td>
+                        <td>{{i.typesize_name}}</td>
+                        <td>
+                            <a href="{% url 'Admin:deltypesize' i.id %}" class="btn btn-outline-dark"><i
+                                    class="fa fa-trash-o" aria-hidden="true"></i></a>
+                            <a href="{% url 'Admin:edittypesize' i.id %}" class="btn btn-outline-dark"><i
+                                    class="fa fa-pencil" aria-hidden="true"></i></a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script>
+    $("#sel_category").change(function () {
+        var did = $(this).val();
+        var ur = "{% url 'Admin:Ajaxsubcategory' %}"
+        $.ajax({
+            url: ur,
+            data: { did: did, },
+            success: function (data) {
+                $("#sel_subcategory").html(data);
+            },
+        });
+    });
+</script>
+
+{% endblock content %}

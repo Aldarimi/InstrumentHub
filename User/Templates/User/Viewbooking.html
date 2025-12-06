@@ -1,0 +1,99 @@
+{% extends 'User/Header.html' %}
+{% load static %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background: #f8f9fa;
+            font-family: 'Poppins', sans-serif;
+            color: #444;
+        }
+        .booking-container {
+            max-width: 800px;
+            margin: 30px auto;
+        }
+        .card {
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border: none;
+            background: #ffffff;
+        }
+        .card-header {
+            background: #dee2e6;
+            color: #333;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 12px;
+        }
+        .table th, .table td {
+            vertical-align: middle;
+            font-size: 0.9rem;
+        }
+        .table th {
+            background: #e9ecef;
+        }
+        .btn-view {
+            background-color: #6c757d;
+            color: white;
+            border-radius: 6px;
+            padding: 5px 10px;
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: 0.3s ease-in-out;
+        }
+        .btn-view:hover {
+            background-color: #5a6268;
+        }
+        .text-muted {
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="booking-container">
+        <div class="card">
+            <div class="card-header text-center">
+                <h6>My Bookings</h6>
+            </div>
+            <div class="card-body">
+                <table class="table table-bordered text-center">
+                    <thead>
+                        <tr>
+                            <th>Sl.No</th>
+                            <th>Product</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for i in booking %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ i.product_idfk.product_name }}</td>
+                            <td>{{ i.booking_idfk.booking_amount }}</td>
+                            <td>{{ i.booking_idfk.booking_date }}</td>
+                            <td>
+                                <a href="{% url 'User:Mybooking' i.id %}" class="btn btn-view">View Details</a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="5" class="text-center text-muted">No bookings found</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+{% endblock content %}

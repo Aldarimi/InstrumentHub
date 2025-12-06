@@ -1,0 +1,194 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Customer Registration</title>
+
+    <!-- Font Icon -->
+    <link rel="stylesheet" href="fonts/material-icon/css/material-design-iconic-font.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="{% static 'Registration/css/style.css' %}">
+
+    <!-- Custom CSS for Flags -->
+    <style>
+        .country-flag {
+            width: 20px;
+            height: 15px;
+            margin-right: 5px;
+            vertical-align: middle;
+        }
+        #countryCode {
+            width: 200px; /* Adjusted width to fit flags and text */
+        }
+    </style>
+</head>
+<body>
+    <div class="main">
+        <div class="container">
+            <div class="signup-content">
+                <div class="signup-img" style="display: flex; align-items: center; justify-content: center;">
+                    <img id="profileImage" src="{% static 'Registration/images/icon.jpg' %}"
+                        alt="Profile Picture" style="border-radius: 50%; width:450px; height:450px;">
+                </div>
+                <div class="signup-form">
+                    <form method="POST" class="register-form" id="register-form" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <h2>Customer Registration Form</h2>
+                        <div class="form-group">
+                            <label for="name">Name :</label>
+                            <input type="text" name="txtname" required pattern="^[A-Z]+[a-zA-Z ]*$"
+                                title="Only alphabets & spaces allowed. First letter must be uppercase."
+                                placeholder="Enter your Full Name" />
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="address">Address :</label>
+                                <input type="text" required name="txtaddress" placeholder="Enter your Address">
+                            </div>
+                            <div class="form-group">
+                                <label for="pincode">E-mail :</label>
+                                <input type="email" required name="txtemail" placeholder="Enter your email">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contact">Contact :</label>
+                                <div style="display: flex;">
+                                    <select name="country_code" id="countryCode" required style="width: 150px;">
+                                        <option value="">Select Code</option>
+                                    </select>
+                                    <input type="text" required name="txtcontact" id="phoneNumber" pattern="[0-9]{6,14}"
+                                        title="Phone number must be 6-14 digits." placeholder="Enter your Contact"
+                                        style="width: 200px;" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-select">
+                            <label for="gender">Gender :</label>
+                            <select name="sel_gender" id="sel_gender">
+                                <option value="">----Select----</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="state">District :</label>
+                                <div class="form-select">
+                                    <select name="sel_district" id="sel_district" required>
+                                        <option value="----Select----">----Select----</option>
+                                        {% for i in district %}
+                                        <option value="{{i.id}}">{{i.district_name}}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="city">City :</label>
+                                <div class="form-select">
+                                    <select name="sel_city" id="sel_city" required>
+                                        <option value="">----Select----</option>
+ 
+
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="city">Place :</label>
+                                <div class="form-select">
+                                    <select name="sel_place" id="sel_place" required>
+                                        <option value="">----Select----</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="birth_date">Password :</label>
+                            <input type="password" required name="txtpassword"
+                                pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+                                title="Must contain at least one number, one uppercase, one lowercase letter, and at least 8 characters."
+                                placeholder="Enter a Valid Password" />
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="photo">Photo :</label>
+                                <input type="file" name="txtphoto" id="photoInput" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Proof :</label>
+                                <input type="file" name="txtproof" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group form-buttons">
+                                <input type="submit" name="btnsubmit" value="Submit">
+                            </div>
+                            <div class="form-group form-buttons">
+                                <input type="reset" name="btnreset" value="Cancel">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script src="{% static 'Registration/vendor/jquery/jquery.min.js' %}"></script>
+    <script src="{% static 'Registration/js/main.js' %}"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script>
+       
+
+            // AJAX for district
+            $("#sel_district").change(function () {
+                var did = $(this).val();
+                var ur = "{% url 'Admin:Ajaxcity' %}";
+                $.ajax({
+                    url: ur,
+                    data: { did: did },
+                    success: function (data) {
+                        $("#sel_city").html(data);
+                    },
+                });
+            });
+
+            // AJAX for city
+            $("#sel_city").change(function () {
+                var did = $(this).val();
+                var ur = "{% url 'Guest:Ajaxplace' %}";
+                $.ajax({
+                    url: ur,
+                    data: { did: did },
+                    success: function (data) {
+                        $("#sel_place").html(data);
+                    },
+                });
+            });
+
+            // Preview photo
+            document.getElementById("photoInput").addEventListener("change", function (event) {
+                var file = event.target.files[0];
+                if (file) {
+                    var reader = new FileReader();
+                    reader.onload = function (e) {
+                        document.getElementById("profileImage").src = e.target.result;
+                    }
+                    reader.readAsDataURL(file);
+                }
+            });
+        
+    </script>
+
+    {% if msg %}
+    <script>
+        alert('{{msg}}');
+        window.location="{% url 'Guest:NewUser' %}";
+    </script>
+    {% endif %}
+</body>
+</html>

@@ -1,0 +1,86 @@
+{% extends 'User/Header.html' %}
+{% load static %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .edit-profile-card {
+            background: #ffffff;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 25px;
+            max-width: 600px;
+            margin: 50px auto;
+        }
+        .form-label {
+            font-weight: bold;
+        }
+        .form-control {
+            border-radius: 8px;
+            padding: 10px;
+        }
+        .btn-save {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 16px;
+            background: #5a5a5a;
+            color: #fff;
+            border: none;
+            transition: 0.3s ease;
+        }
+        .btn-save:hover {
+            background: #444;
+        }
+    </style>
+</head>
+
+<body>
+    <body>
+
+        <div class="edit-profile-card">
+            <h3 class="text-center">Edit Profile</h3>
+            <form action="" method="POST">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="txtname" class="form-label">Name</label>
+                    <input type="text" class="form-control" required name="txtname" id="txtname"
+                        value="{{ usereditprofile.user_name }}">
+                </div>
+                <div class="mb-3">
+                    <label for="txtemail" class="form-label">Email</label>
+                    <input type="email" class="form-control" required name="txtemail" id="txtemail"
+                        value="{{ usereditprofile.user_email }}"
+                        title="Email must have a valid extension">
+                </div>
+                <div class="mb-3">
+                    <label for="txtcontact" class="form-label">Contact</label>
+                    <input type="text" class="form-control" required name="txtcontact" id="txtcontact"
+                        value="{{ usereditprofile.user_contact }}" pattern="[7-9]{1}[0-9]{9}"
+                        title="Phone number must start with 7-9 and be 10 digits long">
+                </div>
+                <div class="mb-3">
+                    <label for="txtaddress" class="form-label">Address</label>
+                    <input type="text" class="form-control" required name="txtaddress" id="txtaddress"
+                        value="{{ usereditprofile.user_address }}">
+                </div>
+                <button type="submit" class="btn btn-save">Save Changes</button>
+            </form>
+        </div>
+    
+</body>
+
+</html>
+
+{% endblock content %}

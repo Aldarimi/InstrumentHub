@@ -1,0 +1,108 @@
+{% extends 'User/Header.html' %}
+{% load static %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            
+            background: #f9f9f9;
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+        }
+        .feedback-container {
+            max-width: 600px;
+            margin: 50px auto;
+        }
+        .card {
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        .card-header {
+            background: linear-gradient(45deg, #dfe6e9, #b2bec3);
+            color: #2d3436;
+            font-weight: bold;
+        }
+        .btn-submit {
+            background-color: #2d3436;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            transition: 0.3s ease-in-out;
+        }
+        .btn-submit:hover {
+            background-color: #155dbe;
+        }
+        .table {
+            margin-bottom: 0;
+        }
+        .table th, .table td {
+            vertical-align: middle;
+        }
+        .text-muted {
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="feedback-container">
+        <!-- Feedback Form -->
+        <div class="card">
+            <div class="card-header text-center">
+                <h5>Post Feedback</h5>
+            </div>
+            <div class="card-body">
+                <form action="" method="POST">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="txtcontent" class="form-label">Content</label>
+                        <input type="text" class="form-control" name="txtcontent" id="txtcontent" required>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-submit px-4 py-2" name="btnsubmit">Submit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Feedback List -->
+        <div class="mt-4">
+            <div class="card">
+                <div class="card-header text-center">
+                    <h5>Feedback List</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table table-bordered table-striped text-center">
+                        <thead>
+                            <tr>
+                                <th>Sl.No</th>
+                                <th>Content</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for i in feedbackcontent %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>{{ i.feedback_name }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="2" class="text-center text-muted">No feedback found</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
+
+{% endblock content %}

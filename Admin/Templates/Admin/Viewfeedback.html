@@ -1,0 +1,43 @@
+{% extends 'Admin/Header.html' %}
+{% load static %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="card">
+        <div class="container">
+            <form action="" method="POST">
+                {% csrf_token %}
+                <h3>Feedbacks</h3>
+                <div class="table-responsive">
+                    <table class="table mb-0 text-dark">
+                        <thead class="table-light">
+                            <tr>
+                                <td>Sl.No</td>
+                                <td>Content</td>
+                            </tr>
+                        </thead>
+                        {% for i in viewfeedback %}
+                        <tr>
+                            <td>{{forloop.counter}}</td>
+                            <td>{{i.feedback_name}}</td>
+                        </tr>
+                        {% endfor %}
+                    </table>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>
+
+{% endblock content %}

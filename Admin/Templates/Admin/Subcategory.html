@@ -1,0 +1,83 @@
+{% extends 'Admin/Header.html' %}
+{% load static %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="card">
+        <div class="container">
+            <form action="" method="POST">
+                {% csrf_token %}
+                <table border="1" class="table text-dark">
+                    <tr>
+                        <td>Category:</td>
+                        <td>
+                            <select name="sel_category" class="custom-select">
+                                <option value="----Select----">----Select----</option>
+                                {% for i in category %}
+                                <option 
+                                {% if subcat.category_id_id == i.id %} 
+                                Selected 
+                                {% endif %}
+                                value="{{i.id}}"> {{i.category_name}}</option>
+                                {% endfor %}
+                            </select>
+                         </td>
+                    </tr>
+                    <tr>
+                        <td>Sub-Category</td>
+                        <td><input type="text" class="form-control" name="txtsubcategory"
+                                value="{{subcat.subcategory_name}}"></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" align="center">
+                            <input type="submit" class="btn btn-dark" name="btnsubmit" value="Submit">
+                            <input type="reset" class="btn btn-warning" name="btnsubmit" value="Cancel">
+                        </td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+    </div>
+    <div class="card">
+        <div class="container">
+            <div class="table-responsive">
+                <table class="table mb-0 text-dark">
+                    <thead class="table-light">
+                        <tr>
+                            <td>Sl.No</td>
+                            <td>Sub-Category</td>
+                            <td>Category</td>
+                            <td>Action</td>
+                        </tr>
+                    </thead>
+                    {% for i in subcategory %}
+                    <tr>
+                        <td>{{forloop.counter}}</td>
+                        <td>{{i.subcategory_name}}</td>
+                        <td>{{i.category_id.category_name}}</td>
+                        <td>
+                            <a href="{% url 'Admin:delsubcategory' i.id %}" class="btn btn-outline-dark"><i
+                                    class="fa fa-trash-o" aria-hidden="true"></i></a>
+                            <a href="{% url 'Admin:editsubcategory' i.id %}" class="btn btn-outline-dark"><i
+                                    class="fa fa-pencil" aria-hidden="true"></i></a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
+
+{% endblock content %}

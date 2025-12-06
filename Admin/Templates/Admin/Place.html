@@ -1,0 +1,97 @@
+{% extends 'Admin/Header.html' %}
+{% load static %}
+{% block content %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="card">
+        <div class="container">
+            <form action="" method="POST">
+                <table border="1" class="table text-dark">
+                    {% csrf_token %}
+                    <tr>
+                        <td>District:</td>
+                        <td><select name="sel_district" class="custom-select" id="sel_district">
+                                <option value="----Select----">----Select----</option>
+                                {% for i in district %}
+                                <option value="{{i.id}}">{{i.district_name}}</option>
+                                {% endfor %}
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>City:</td>
+                        <td><select name="sel_city" class="custom-select" id="sel_city">
+                                <option value="">----Select----</option>
+                            </select></td>
+                    </tr>
+                    <tr>
+                        <td>Place:</td>
+                        <td><input type="text" name="txtplace" class="form-control" id="" value="{{places.place_name}}">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" align="center"><input type="submit" class="btn btn-dark" name="btnsubmit"
+                                value="Submit"></td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+    </div>
+    <div class="card">
+        <div class="container">
+            <div class="table-responsive">
+                <table class="table mb-0 text-dark">
+                    <thead class="table-light">
+                        <tr>
+                            <td>Sl.No</td>
+                            <td>Place</td>
+                            <td>City</td>
+                            <td>District</td>
+                            <td>Action</td>
+                        </tr>
+                    </thead>
+                    {% for i in place %}
+                    <tr>
+                        <td>{{forloop.counter}}</td>
+                        <td>{{i.place_name}}</td>
+                        <td>{{i.city_id.city_name}}</td>
+                        <td>{{i.city_id.district_id.district_name}}</td>
+                        <td>
+                            <a href="{% url 'Admin:delplace' i.id %}" class="btn btn-outline-dark"><i
+                                    class="fa fa-trash-o" aria-hidden="true"></i></a>
+                            <a href="{% url 'Admin:editplace' i.id %}" class="btn btn-outline-dark"><i
+                                    class="fa fa-pencil" aria-hidden="true"></i></a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script>
+    $("#sel_district").change(function () {
+        var did = $(this).val();
+        var ur = "{% url 'Admin:Ajaxcity' %}"
+        $.ajax({
+            url: ur,
+            data: { did: did, },
+            success: function (data) {
+                $("#sel_city").html(data);
+            },
+        });
+    });
+</script>
+{% endblock content %}
